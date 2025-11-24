@@ -1,39 +1,28 @@
-const express = require("express");
-const path = require("path");
-const app = express();
+const selectAno = document.getElementById("anonascimento");
+const erro = document.getElementById("erroIdade");
 
-// -------------------------------
-// CONFIGURAÇÃO DE ARQUIVOS ESTÁTICOS
-// -------------------------------
-app.use(express.static(path.join(__dirname, "..")));
+const anoInicial = 1970;
+const anoFinal = new Date().getFullYear();
 
-// -------------------------------
-// ROTAS DAS PÁGINAS HTML
-// -------------------------------
+// Preenche os anos automaticamente
+for (let ano = anoInicial; ano <= anoFinal; ano++) {
+    const option = document.createElement("option");
+    option.value = ano;
+    option.textContent = ano;
+    selectAno.appendChild(option);
+}
 
-// Rota da página inicial
-app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "html", "index.html"));
+// Verifica a idade ao selecionar
+selectAno.addEventListener("change", () => {
+    const anoSelecionado = Number(selectAno.value);
+    const anoAtual = new Date().getFullYear();
+    const idade = anoAtual - anoSelecionado;
+
+    if (idade < 14) {
+        erro.style.display = "block";
+    } else {
+        erro.style.display = "none";
+    }
 });
 
-// Rota da página de login
-app.get("/login", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "html", "login.html"));
-});
 
-// Rota da página de cadastro
-app.get("/cadastro", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "html", "cadastro.html"));
-});
-
-// Rota da página quem somos
-app.get("/quemsomos", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "html", "quemsomos.html"));
-});
-
-// -------------------------------
-// INICIAR SERVIDOR
-// -------------------------------
-app.listen(3000, () => {
-  console.log("🚀 Servidor rodando em: http://localhost:3000");
-});
